@@ -1,0 +1,31 @@
+{
+  "name": "@devloom/react-performance",
+  "version": "0.1.0",
+  "description": "Lightweight React hooks to debug and understand re-renders",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/<GITHUB_USER_OR_ORG>/react-performance.git"
+  },
+  "homepage": "https://github.com/<GITHUB_USER_OR_ORG>/react-performance#readme",
+  "bugs": {
+    "url": "https://github.com/<GITHUB_USER_OR_ORG>/react-performance/issues"
+  },
+  "author": "<Your Name> <you@example.com>",
+  "keywords": ["react","hooks","performance","render"],
+  "peerDependencies": {
+    "react": ">=16.8"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/react": "^18.0.0",
+    "@types/node": "^18.0.0"
+  },
+  "license": "MIT"
+}
