@@ -54,8 +54,51 @@ It is a **diagnostic and learning toolkit**.
 ```bash
 npm install devloom-react-performance
 ```
-
 Peer dependency:
+- React `>=16.8` (hooks support)
+
+You can also use yarn or pnpm:
+
+```bash
+yarn add @devloom/react-performance
+pnpm add @devloom/react-performance
+```
+
+## ⚡ Quick start
+
+Import the hooks you need from the package and use them directly in your components:
+
+```tsx
+import React from 'react';
+import {
+  useRenderCount,
+  useWhyDidYouUpdate,
+  useStableCallback,
+  useDeepCompareEffect,
+} from '@devloom/react-performance';
+
+function UserCard(props: { name: string; isActive: boolean }) {
+  const renders = useRenderCount();
+
+  useWhyDidYouUpdate('UserCard', props);
+
+  const onClick = useStableCallback(() => {
+    console.log('clicked', props.name);
+  });
+
+  useDeepCompareEffect(() => {
+    // runs only when complex dependencies deeply change
+  }, [props]);
+
+  return (
+    <div>
+      <div>{props.name}</div>
+      <div>renders: {renders}</div>
+      <button onClick={onClick}>Click</button>
+    </div>
+  );
+}
+```
 - React `>=16.8` (hooks support)
 
 ---
